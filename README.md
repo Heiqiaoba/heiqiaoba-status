@@ -1,230 +1,71 @@
-> 本项目 fork 自 [louislam/uptime-kuma](https://github.com/louislam/uptime-kuma)（MIT License），由 HeiQiaoBa 进行品牌化改造与二次开发，用于监控个人项目与服务的可用性，并展示公开状态页。原项目版权归原作者所有，改造部分遵循原许可证。
-
-<div align="center" width="100%">
-    <img src="./public/icon.svg" width="128" alt="Uptime Kuma Logo" />
-</div>
-
 # HeiQiaoBa Status
 
-## 一键启停（本地）
+> 自托管的网站/服务可用性监控与状态页 —— 由 [HeiQiaoBa](https://github.com/Heiqiaoba) 基于 [uptime-kuma](https://github.com/louislam/uptime-kuma)（MIT License）二次开发。
+> 原项目版权归 Louis Lam 及贡献者所有；本项目保留原 MIT 许可证（见 [LICENSE](LICENSE)），改造部分沿用同一协议。
+
+一个漂亮的、自托管的状态监控面板：定时检查你的网站、TCP 端口、DNS、Docker 容器等是否可用，宕机时通过 Telegram / Discord / 邮件等 90+ 渠道告警，并对外展示一个可绑定域名的公开状态页。
+
+本项目用于监控 HeiQiaoBa 的个人项目与服务，公开状态页会挂在个人博客的项目页上。
+
+## 一键启停（推荐，本地开发/自用）
+
+要求 Node.js >= 26.2.0；`start.sh` 会自动选用本机 nvm 下已安装的 Node 26+。
 
 ```bash
-./scripts/start.sh   # 自动构建（如需）+ 启动服务，访问 http://localhost:3001
+./scripts/start.sh   # 自动安装依赖（如需）+ 构建（如需）+ 启动服务
 ./scripts/stop.sh    # 关闭服务并释放端口
 ```
 
-- 要求 Node.js >= 26.2.0；`start.sh` 会自动选用本机 nvm 下已安装的 Node 26+。
-- 数据保存在项目根目录 `data/`，首次启动会引导创建管理员账号。
-- 可通过环境变量 `HEIQIAOBA_PORT` 自定义端口（默认 3001）。
+- 启动后访问 <http://localhost:3001>，首次会进入数据库初始化与管理员创建引导。
+- 数据保存在项目根目录 `data/`（SQLite），已 gitignore，请勿上传到公开仓库。
+- 自定义端口：`HEIQIAOBA_PORT=3002 ./scripts/start.sh`。
 - 日志输出到 `/tmp/heiqiaoba-status.log`。
 
-Uptime Kuma is an easy-to-use self-hosted monitoring tool.
+## 功能
 
-<a target="_blank" href="https://github.com/louislam/uptime-kuma"><img src="https://img.shields.io/github/stars/louislam/uptime-kuma?style=flat" /></a> <a target="_blank" href="https://hub.docker.com/r/louislam/uptime-kuma"><img src="https://img.shields.io/docker/pulls/louislam/uptime-kuma" /></a> <a target="_blank" href="https://hub.docker.com/r/louislam/uptime-kuma"><img src="https://img.shields.io/docker/v/louislam/uptime-kuma/2?label=docker%20image%20ver." /></a> <a target="_blank" href="https://github.com/louislam/uptime-kuma"><img src="https://img.shields.io/github/last-commit/louislam/uptime-kuma" /></a> <a target="_blank" href="https://opencollective.com/uptime-kuma"><img src="https://opencollective.com/uptime-kuma/total/badge.svg?label=Open%20Collective%20Backers&color=brightgreen" /></a>
-[![GitHub Sponsors](https://img.shields.io/github/sponsors/louislam?label=GitHub%20Sponsors)](https://github.com/sponsors/louislam)
+- 监控类型：HTTP(s) / TCP / Ping / DNS / WebSocket / Docker 容器 / Push 等，默认 20 秒间隔
+- 告警渠道：Telegram、Discord、Slack、Gotify、SMTP 邮件等 90+ 种
+- 公开状态页：多个状态页、自定义域名映射、事件公告、维护窗口、RSS
+- 中文等多语言界面、2FA、反向代理支持、证书信息与 Ping 图表
 
-<img src="https://user-images.githubusercontent.com/1336778/212262296-e6205815-ad62-488c-83ec-a5b0d0689f7c.jpg" width="700" alt="Uptime Kuma Dashboard Screenshot" />
+## Docker 部署（使用本仓库源码构建）
 
-## 🥔 Live Demo
-
-Try it!
-
-Demo Server (Location: Frankfurt - Germany): <https://demo.kuma.pet/start-demo>
-
-It is a temporary live demo, all data will be deleted after 10 minutes. Sponsored by [Uptime Kuma Sponsors](https://github.com/louislam/uptime-kuma#%EF%B8%8F-sponsors).
-
-> [!WARNING]
-> Be careful - the top result in Google, uptimekuma.co, is not our official website, we don't control the website. I recommend following the installation guide in this GitHub repo.
-
-## ⭐ Features
-
-- Monitoring uptime for HTTP(s) / TCP / HTTP(s) Keyword / HTTP(s) Json Query / Websocket / Ping / DNS Record / Push / Steam Game Server / Docker Containers
-- Fancy, Reactive, Fast UI/UX
-- Notifications via Telegram, Discord, Gotify, Slack, Pushover, Email (SMTP), and [90+ notification services, click here for the full list](https://github.com/louislam/uptime-kuma/tree/master/src/components/notifications)
-- 20-second intervals
-- [Multi Languages](https://github.com/louislam/uptime-kuma/tree/master/src/lang)
-- Multiple status pages
-- Map status pages to specific domains
-- Ping chart
-- Certificate info
-- Proxy support
-- 2FA support
-
-## 🔧 How to Install
-
-### 🐳 Docker Compose
+> ⚠️ 官方镜像 `louislam/uptime-kuma` 是**原版**，不含本项目的品牌化改造。
+> 请使用本仓库的 Dockerfile 自行构建，确保镜像里是 HeiQiaoBa Status。
 
 ```bash
-mkdir uptime-kuma
-cd uptime-kuma
-curl -o compose.yaml https://raw.githubusercontent.com/louislam/uptime-kuma/master/compose.yaml
-docker compose up -d
+git clone https://github.com/Heiqiaoba/heiqiaoba-status.git
+cd heiqiaoba-status
+
+# 方式一：Docker Compose（会先用本仓库 Dockerfile 构建镜像）
+docker compose up -d --build
+
+# 方式二：手动构建并运行
+docker build -f docker/dockerfile --target release -t heiqiaoba-status:latest .
+docker run -d --restart=always -p 3001:3001 \
+  -v "$(pwd)/data:/app/data" --name heiqiaoba-status heiqiaoba-status:latest
 ```
 
-Uptime Kuma is now running on all network interfaces (e.g. http://localhost:3001 or http://your-ip:3001).
+数据卷 `./data:/app/data` 持久化 SQLite 数据库、上传文件与配置。升级时重新构建镜像并替换容器即可。
 
-> [!WARNING]
-> File Systems like **NFS** (Network File System) are **NOT** supported. Please map to a local directory or volume.
-
-### 🐳 Docker Command
+## 非 Docker 部署（PM2）
 
 ```bash
-docker run -d --restart=always -p 3001:3001 -v uptime-kuma:/app/data --name uptime-kuma louislam/uptime-kuma:2
-```
-
-Uptime Kuma is now running on all network interfaces (e.g. http://localhost:3001 or http://your-ip:3001).
-
-If you want to limit exposure to localhost only:
-
-```bash
-docker run ... -p 127.0.0.1:3001:3001 ...
-```
-
-### 💪🏻 Non-Docker
-
-Requirements:
-
-- Platform
-  - ✅ Major Linux distros such as Debian, Ubuntu, Fedora and ArchLinux etc.
-  - ✅ Windows 10 (x64), Windows Server 2012 R2 (x64) or higher
-  - ❌ FreeBSD / OpenBSD / NetBSD
-  - ❌ Replit / Heroku
-- [Node.js](https://nodejs.org/en/download/) >= 20.4
-- [Git](https://git-scm.com/downloads)
-- [pm2](https://pm2.keymetrics.io/) - For running Uptime Kuma in the background
-
-```bash
-git clone https://github.com/louislam/uptime-kuma.git
-cd uptime-kuma
-npm run setup
-
-# Option 1. Try it
-node server/server.js
-
-# (Recommended) Option 2. Run in the background using PM2
-# Install PM2 if you don't have it:
-npm install pm2 -g && pm2 install pm2-logrotate
-
-# Start Server
-pm2 start server/server.js --name uptime-kuma
-```
-
-Uptime Kuma is now running on all network interfaces (e.g. http://localhost:3001 or http://your-ip:3001).
-
-More useful PM2 Commands
-
-```bash
-# If you want to see the current console output
-pm2 monit
-
-# If you want to add it to startup
+npm ci
+npm run build          # 构建前端 dist/
+npm install -g pm2
+pm2 start server/server.js --name heiqiaoba-status
 pm2 startup && pm2 save
 ```
 
-### Advanced Installation
+## 配置
 
-If you need more options or need to browse via a reverse proxy, please read:
+可通过环境变量或项目根目录 `.env` 文件配置（如 `PORT`、`UPTIME_KUMA_HOST` 等，详见上游 wiki 与源码 `server/config.js`）。通知渠道、监控项、状态页均在 Web 界面中配置。
 
-<https://github.com/louislam/uptime-kuma/wiki/%F0%9F%94%A7-How-to-Install>
+## 更新检查
 
-## 🆙 How to Update
+本 fork 不跟随上游版本节奏，因此**更新检查已关闭/不依赖上游版本服务**；需要升级时请拉取本仓库最新代码重新构建。
 
-Please read:
+## 许可证
 
-<https://github.com/louislam/uptime-kuma/wiki/%F0%9F%86%99-How-to-Update>
-
-## 🆕 What's Next?
-
-I will assign requests/issues to the next milestone.
-
-<https://github.com/louislam/uptime-kuma/milestones>
-
-## ❤️ Sponsors
-
-Thank you so much for supporting this project!
-
-### Special Sponsors
-
-[<img src="https://avatars.githubusercontent.com/u/249862100?s=200&v=4">](https://www.atlascloud.ai/?ref=UZCYBN)
-
-Atlas Cloud ([https://www.atlascloud.ai](https://www.atlascloud.ai/?ref=UZCYBN)) is sponsoring this project USD 400 per month for using their AI models.
-
-[![Powered by Atlas Cloud](https://www.atlascloud.ai/oss-program/powered-by-atlas-cloud.svg)](https://www.atlascloud.ai/?ref=UZCYBN)
-
-### Open Collective and GitHub Sponsors
-
-(The list will be cached by GitHub, it may take up 24 hours to be updated)
-
-<img src="https://raw.githubusercontent.com/louislam/uptime-kuma-website/refs/heads/master/sponsors.svg?version=2" alt="Uptime Kuma Sponsors" />
-
-## 🖼 More Screenshots
-
-Light Mode:
-
-<img src="https://uptime.kuma.pet/img/light.jpg" width="512" alt="Uptime Kuma Light Mode Screenshot of how the Dashboard looks" />
-
-Status Page:
-
-<img src="https://user-images.githubusercontent.com/1336778/134628766-a3fe0981-0926-4285-ab46-891a21c3e4cb.png" width="512" alt="Uptime Kuma Status Page Screenshot" />
-
-Settings Page:
-
-<img src="https://github.com/user-attachments/assets/61415d47-c7b6-4a8d-bc7a-14f692697b86" width="400" alt="Uptime Kuma Settings Page Screenshot" />
-
-Telegram Notification Sample:
-
-<img src="https://github.com/user-attachments/assets/97fed671-26d4-4239-91f3-cfa70fdf9d5f" width="400" alt="Uptime Kuma Telegram Notification Sample Screenshot" />
-
-## Motivation
-
-- I was looking for a self-hosted monitoring tool like "Uptime Robot", but it is hard to find a suitable one. One of the closest ones is statping. Unfortunately, it is not stable and no longer maintained.
-- Wanted to build a fancy UI.
-- Learn Vue 3 and vite.js.
-- Show the power of Bootstrap 5.
-- Try to use WebSocket with SPA instead of a REST API.
-- Deploy my first Docker image to Docker Hub.
-
-If you love this project, please consider giving it a ⭐.
-
-## 🗣️ Discussion / Ask for Help
-
-⚠️ For any general or technical questions, please don't send me an email, as I am unable to provide support in that manner. I will not respond if you ask questions there.
-
-I recommend using Google, GitHub Issues, or Uptime Kuma's subreddit for finding answers to your question. If you cannot find the information you need, feel free to ask:
-
-- [GitHub Issues](https://github.com/louislam/uptime-kuma/issues)
-- [Subreddit (r/UptimeKuma)](https://www.reddit.com/r/UptimeKuma/)
-
-My Reddit account: [u/louislamlam](https://reddit.com/u/louislamlam)
-You can mention me if you ask a question on the subreddit.
-
-## Contributions
-
-### Create Pull Requests
-
-Pull requests are awesome.
-To keep reviews fast and effective, please make sure you’ve [read our pull request guidelines](https://github.com/louislam/uptime-kuma/blob/master/CONTRIBUTING.md#can-i-create-a-pull-request-for-uptime-kuma).
-
-### Test Pull Requests
-
-There are a lot of pull requests right now, but I don't have time to test them all.
-
-If you want to help, you can check this:
-<https://github.com/louislam/uptime-kuma/wiki/Test-Pull-Requests>
-
-### Test Beta Version
-
-Check out the latest beta release here: <https://github.com/louislam/uptime-kuma/releases>
-
-### Bug Reports / Feature Requests
-
-If you want to report a bug or request a new feature, feel free to open a [new issue](https://github.com/louislam/uptime-kuma/issues).
-
-### Translations
-
-If you want to translate Uptime Kuma into your language, please visit [Weblate Readme](https://github.com/louislam/uptime-kuma/blob/master/src/lang/README.md).
-
-### Spelling & Grammar
-
-Feel free to correct the grammar in the documentation or code.
-My mother language is not English and my grammar is not that great.
+MIT —— 保留 Louis Lam 与原贡献者的版权声明，详见 [LICENSE](LICENSE)。

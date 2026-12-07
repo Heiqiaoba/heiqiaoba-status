@@ -1,6 +1,11 @@
 services:
-  uptime-kuma:
-    image: louislam/uptime-kuma:2
+  heiqiaoba-status:
+    # 使用本仓库 Dockerfile 构建，确保镜像包含 HeiQiaoBa Status 的改造
+    build:
+      context: .
+      dockerfile: docker/dockerfile
+      target: release
+    image: heiqiaoba-status:local
     restart: unless-stopped
     volumes:
       - ./data:/app/data
