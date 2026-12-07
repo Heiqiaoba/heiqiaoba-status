@@ -64,7 +64,7 @@ if (!semver.satisfies(nodeVersion, requiredNodeVersions)) {
 const args = require("args-parser")(process.argv);
 const config = require("./config");
 
-process.title = "uptime-kuma";
+process.title = "heiqiaoba-status";
 
 log.debug("server", "Arguments");
 log.debug("server", args);
